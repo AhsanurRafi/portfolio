@@ -370,36 +370,42 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Undangan Pernikahan Online — Jihan & Ilham',
       category: 'Web Development · Undangan Digital',
       period: 'November 2026',
-      image: 'assets/img/projects/undangan-cover.jpg',
+      image: 'assets/img/projects/undangan-ss-cover.jpg',
       gallery: [
         {
-          src: 'assets/img/projects/undangan-cover.jpg',
+          src: 'assets/img/projects/undangan-ss-cover.jpg',
           alt: 'Cover Undangan Pernikahan Jihan & Ilham — Halaman Pembuka',
-          caption: 'Halaman cover undangan dengan foto pasangan pengantin, tipografi elegan, dan tombol animasi "Buka Undangan" bertema pernikahan.'
+          caption: 'Halaman cover undangan dengan ilustrasi mempelai bergaya Jawa elegan, tipografi gold, dan tombol "Buka Undangan". Nama tamu dipersonalisasi otomatis dari URL (?to=NamaTamu).'
         },
         {
-          src: 'assets/img/projects/undangan-pria.jpg',
-          alt: 'Tampilan Profil Mempelai Pria — Ilham Aulia Majid',
-          caption: 'Foto mempelai pria dengan efek background bokeh dan ornamen gold. Disertai section foto pasangan, kutipan Al-Qur\'an, dan hitung mundur hari.'
+          src: 'assets/img/projects/undangan-ss-couple.jpg',
+          alt: 'Section Foto Pasangan, Kutipan Al-Quran & Hitung Mundur Hari-H',
+          caption: 'Section "Menuju Hari Istimewa" menampilkan foto pasangan ilustrasi dalam bingkai emas, kutipan ayat Al-Qur\'an QS. Ar-Rum: 21, dan hitung mundur hari menuju pernikahan.'
         },
         {
-          src: 'assets/img/projects/undangan-venue.jpg',
-          alt: 'Lokasi Acara Pernikahan — Peta & Detail Venue',
-          caption: 'Section lokasi venue dengan integrasi Google Maps, detail jadwal akad & resepsi, dan tombol navigasi langsung ke lokasi.'
+          src: 'assets/img/projects/undangan-ss-location.jpg',
+          alt: 'Jadwal Akad & Resepsi dengan Tombol Navigasi Google Maps dan Waze',
+          caption: 'Detail jadwal Akad Nikah (06.30–08.00 WIB) dan Resepsi (11.00–13.00 WIB) di Gedung Sasana Praja Ponorogo, lengkap tombol navigasi langsung via Google Maps & Waze.'
+        },
+        {
+          src: 'assets/img/projects/undangan-ss-rsvp.jpg',
+          alt: 'Form RSVP Konfirmasi Kehadiran Tamu berbasis Firebase Firestore',
+          caption: 'Form RSVP digital real-time berbasis Firebase Firestore. Tamu mengisi nama, jumlah anggota, dan status kehadiran. Tersedia opsi pengiriman pengingat H-1 via WhatsApp.'
         }
       ],
-      link: null,
-      linkLabel: null,
+      link: 'https://jihanilham.online/?to=Tamu',
+      linkLabel: 'Buka Website Undangan',
       problem: [
+        'Proyek ini dibuat khusus sebagai hadiah untuk pernikahan kakak kandung sendiri — Jihan Ulya Ulinnuha — yang menikah pada 21 November 2026.',
         'Undangan pernikahan fisik memiliki keterbatasan jangkauan — tidak dapat menjangkau tamu undangan yang berada di luar kota maupun mancanegara secara efisien.',
         'Konfirmasi kehadiran tamu (RSVP) secara konvensional memerlukan pengumpulan manual via pesan WhatsApp yang tidak terstruktur dan sulit direkap.',
         'Tidak ada cara interaktif untuk menampilkan informasi acara (lokasi, jadwal, ucapan selamat) yang dapat diakses kapan saja dari smartphone tamu.',
         'Keterbatasan halaman undangan fisik tidak bisa memuat video highlight, musik latar, peta navigasi langsung, maupun buku tamu digital.'
       ],
       solution: [
-        'Membangun website undangan pernikahan digital yang sepenuhnya mobile-first, dapat dibagikan via tautan WhatsApp dengan nama tamu yang dipersonalisasi otomatis melalui URL parameter (?to=NamaTamu).',
+        'Membangun website undangan pernikahan digital yang sepenuhnya mobile-first untuk kakak kandung, dapat dibagikan via tautan WhatsApp dengan nama tamu yang dipersonalisasi otomatis melalui URL parameter (?to=NamaTamu).',
         'Mengintegrasikan sistem RSVP real-time menggunakan Firebase Firestore — tamu cukup mengisi form konfirmasi kehadiran dan data langsung tersimpan di database cloud.',
-        'Menambahkan fitur generator tautan tamu (generator-tamu.html) yang memungkinkan pembuat undangan mencetak 100+ tautan personal sekaligus ke file Excel untuk kemudahan distribusi via WhatsApp.',
+        'Menambahkan fitur generator tautan tamu (generator-tamu.html) yang memungkinkan pencetakan 100+ tautan personal sekaligus ke file Excel untuk kemudahan distribusi via WhatsApp.',
         'Menyematkan video highlight pernikahan autoplay, animasi kelopak bunga dan kupu-kupu CSS, hitungan mundur hari-H, dan integrasi musik latar dengan kontrol mute/unmute.'
       ],
       process: [
@@ -410,7 +416,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { title: 'Optimasi Mobile & Performa', desc: 'Semua gambar dioptimalkan, video header menggunakan atribut playsinline & muted untuk autoplay di iOS Safari. Scroll reveal animation, dark/light mode toggle, dan progress bar disertakan untuk pengalaman membaca yang nyaman.' }
       ],
       tools: ['HTML5', 'CSS3 (Animasi Kelopak & Kupu-kupu)', 'Vanilla JavaScript', 'Firebase Firestore', 'Google Maps Embed', 'SheetJS (Excel Export)', 'Mobile-First Design'],
-      results: 'Website undangan berhasil digunakan untuk Pernikahan Ilham Aulia Majid & Jihan Ulya Ulinnuha pada 21 November 2026. Ratusan tamu mengakses undangan via tautan personal WhatsApp. RSVP digital terkumpul real-time di Firestore, menggantikan konfirmasi manual via chat.'
+      results: 'Website undangan berhasil digunakan untuk pernikahan kakak kandung — Jihan Ulya Ulinnuha & Ilham Aulia Majid — pada 21 November 2026. Ratusan tamu mengakses undangan via tautan personal WhatsApp. RSVP digital terkumpul real-time di Firestore. Website masih aktif dan dapat diakses di jihanilham.online.'
     }
   };
 
