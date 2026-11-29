@@ -365,6 +365,52 @@ document.addEventListener('DOMContentLoaded', () => {
       ],
       tools: ['Python', 'TensorFlow', 'Keras', 'ResNet50', 'Dual Pooling (GAP+GMP)', 'Google Colab GPU T4'],
       results: 'Mencapai akurasi pengujian 82.72% pada 405 citra uji dengan performa tertinggi pada kelas Early Blight (F1-Score 0.8822). Penulis bertindak langsung sebagai Presenter / Pemakalah Artikel Ilmiah pada seminar nasional SANTIKA 2024.'
+    },
+    'undangan-online': {
+      title: 'Undangan Pernikahan Online — Jihan & Ilham',
+      category: 'Web Development · Undangan Digital',
+      period: 'November 2026',
+      image: 'assets/img/projects/undangan-cover.jpg',
+      gallery: [
+        {
+          src: 'assets/img/projects/undangan-cover.jpg',
+          alt: 'Cover Undangan Pernikahan Jihan & Ilham — Halaman Pembuka',
+          caption: 'Halaman cover undangan dengan foto pasangan pengantin, tipografi elegan, dan tombol animasi "Buka Undangan" bertema pernikahan.'
+        },
+        {
+          src: 'assets/img/projects/undangan-pria.jpg',
+          alt: 'Tampilan Profil Mempelai Pria — Ilham Aulia Majid',
+          caption: 'Foto mempelai pria dengan efek background bokeh dan ornamen gold. Disertai section foto pasangan, kutipan Al-Qur\'an, dan hitung mundur hari.'
+        },
+        {
+          src: 'assets/img/projects/undangan-venue.jpg',
+          alt: 'Lokasi Acara Pernikahan — Peta & Detail Venue',
+          caption: 'Section lokasi venue dengan integrasi Google Maps, detail jadwal akad & resepsi, dan tombol navigasi langsung ke lokasi.'
+        }
+      ],
+      link: null,
+      linkLabel: null,
+      problem: [
+        'Undangan pernikahan fisik memiliki keterbatasan jangkauan — tidak dapat menjangkau tamu undangan yang berada di luar kota maupun mancanegara secara efisien.',
+        'Konfirmasi kehadiran tamu (RSVP) secara konvensional memerlukan pengumpulan manual via pesan WhatsApp yang tidak terstruktur dan sulit direkap.',
+        'Tidak ada cara interaktif untuk menampilkan informasi acara (lokasi, jadwal, ucapan selamat) yang dapat diakses kapan saja dari smartphone tamu.',
+        'Keterbatasan halaman undangan fisik tidak bisa memuat video highlight, musik latar, peta navigasi langsung, maupun buku tamu digital.'
+      ],
+      solution: [
+        'Membangun website undangan pernikahan digital yang sepenuhnya mobile-first, dapat dibagikan via tautan WhatsApp dengan nama tamu yang dipersonalisasi otomatis melalui URL parameter (?to=NamaTamu).',
+        'Mengintegrasikan sistem RSVP real-time menggunakan Firebase Firestore — tamu cukup mengisi form konfirmasi kehadiran dan data langsung tersimpan di database cloud.',
+        'Menambahkan fitur generator tautan tamu (generator-tamu.html) yang memungkinkan pembuat undangan mencetak 100+ tautan personal sekaligus ke file Excel untuk kemudahan distribusi via WhatsApp.',
+        'Menyematkan video highlight pernikahan autoplay, animasi kelopak bunga dan kupu-kupu CSS, hitungan mundur hari-H, dan integrasi musik latar dengan kontrol mute/unmute.'
+      ],
+      process: [
+        { title: 'Desain Konsep & Tema', desc: 'Merancang tema pernikahan elegan dengan palet warna gold (#dfbe6f) dan krem, tipografi estetik serif + modern, dan ornamen bunga interaktif berbasis CSS animation untuk nuansa romantis tanpa framework berat.' },
+        { title: 'Pembuatan Cover & Halaman Utama', desc: 'Membangun halaman cover fullscreen dengan foto pasangan, efek vignette kamera, animasi kupu-kupu SVG yang terbang otomatis, dan tombol "Buka Undangan" dengan efek ripple.' },
+        { title: 'Integrasi Firebase Firestore (RSVP)', desc: 'Menghubungkan form konfirmasi kehadiran tamu ke Firebase Firestore. Data nama tamu, status kehadiran (Hadir / Tidak Hadir / Belum Pasti), dan jumlah anggota keluarga tersimpan secara real-time.' },
+        { title: 'Generator Tautan Tamu (Excel Export)', desc: 'Membangun tool generator-tamu.html yang membaca daftar nama dari input, menghasilkan URL personal (?to=NamaTamu) untuk setiap tamu, dan mengekspor daftar ke file Excel (.xlsx) untuk mempermudah blast WhatsApp massal.' },
+        { title: 'Optimasi Mobile & Performa', desc: 'Semua gambar dioptimalkan, video header menggunakan atribut playsinline & muted untuk autoplay di iOS Safari. Scroll reveal animation, dark/light mode toggle, dan progress bar disertakan untuk pengalaman membaca yang nyaman.' }
+      ],
+      tools: ['HTML5', 'CSS3 (Animasi Kelopak & Kupu-kupu)', 'Vanilla JavaScript', 'Firebase Firestore', 'Google Maps Embed', 'SheetJS (Excel Export)', 'Mobile-First Design'],
+      results: 'Website undangan berhasil digunakan untuk Pernikahan Ilham Aulia Majid & Jihan Ulya Ulinnuha pada 21 November 2026. Ratusan tamu mengakses undangan via tautan personal WhatsApp. RSVP digital terkumpul real-time di Firestore, menggantikan konfirmasi manual via chat.'
     }
   };
 
