@@ -1046,29 +1046,32 @@ button {
 }
 
 .modal__close {
-  position: absolute;
-  top: 18px;
-  right: 18px;
+  position: fixed;
+  top: 24px;
+  right: 24px;
   width: 44px;
   height: 44px;
   min-width: 44px;
   min-height: 44px;
   border-radius: 50%;
-  border: 1px solid var(--border);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-secondary);
+  color: #ffffff;
   cursor: pointer;
-  background: var(--bg-card);
+  background: rgba(10, 11, 16, 0.75);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   transition: all 300ms var(--ease);
-  z-index: 10;
+  z-index: 2100;
 }
 
 .modal__close:hover {
   color: var(--accent);
   border-color: var(--accent);
-  transform: scale(1.05);
+  background: rgba(10, 11, 16, 0.95);
+  transform: scale(1.1);
 }
 
 /* Modal Multi-Image Gallery */
@@ -2457,16 +2460,7 @@ button {
     transform: translateY(0);
   }
 
-  .modal__close {
-    top: 12px;
-    right: 12px;
-    width: 42px;
-    height: 42px;
-    min-width: 42px;
-    min-height: 42px;
-    background: var(--bg-card);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-  }
+  /* modal__close is now fixed-positioned inside overlay, no mobile override needed */
 
   .modal__actions {
     flex-direction: column;
