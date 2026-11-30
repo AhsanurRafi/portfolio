@@ -1722,30 +1722,33 @@ button {
   visibility: visible;
 }
 
+/* Tombol close lightbox: fixed di pojok kanan atas, z-index di atas lightbox */
 .lightbox__close {
-  position: absolute;
+  position: fixed;
   top: 20px;
   right: 20px;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  border: 2px solid rgba(255, 255, 255, 0.7);
   display: flex;
   align-items: center;
   justify-content: center;
   color: #ffffff;
   cursor: pointer;
-  background: rgba(10, 11, 16, 0.6);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(30, 32, 44, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
   transition: all 300ms var(--ease);
-  z-index: 10;
+  z-index: 3000;
 }
 
 .lightbox__close:hover {
   color: var(--accent);
   border-color: var(--accent);
-  background: rgba(10, 11, 16, 0.9);
+  background: rgba(30, 32, 44, 0.98);
+  box-shadow: 0 4px 20px rgba(94, 234, 212, 0.25);
   transform: scale(1.1);
 }
 
@@ -2913,10 +2916,8 @@ button {
   .lightbox__close {
     top: calc(env(safe-area-inset-top, 0px) + 16px);
     right: 16px;
-    width: 44px;
-    height: 44px;
-    border: 2px solid rgba(255, 255, 255, 0.5);
-    background: rgba(10, 11, 16, 0.75);
+    width: 48px;
+    height: 48px;
   }
 
   /* Modal detail projek */
