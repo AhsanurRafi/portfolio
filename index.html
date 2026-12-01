@@ -347,98 +347,6 @@
     </section>
 
     <!-- ============================================================
-         PROJECT MODAL (PERMASALAHAN, SOLUSI, PROSES PENGERJAAN)
-         ============================================================ -->
-    <div class="modal-overlay" id="project-modal" role="dialog" aria-modal="true" aria-label="Detail Projek">
-      <div class="modal">
-        <!-- Header sticky dengan tombol close — selalu terlihat meski konten discroll -->
-        <div class="modal__header">
-          <button class="modal__close modal-close" id="modal-close" data-modal-close aria-label="Tutup jendela modal">
-            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-          </button>
-        </div>
-
-        <!-- Project Multi-Image Gallery Slider -->
-        <div class="modal__gallery" id="modal-gallery">
-          <div class="modal__gallery-main">
-            <button type="button" class="modal__gallery-btn modal__gallery-btn--prev" id="modal-gallery-prev" aria-label="Gambar sebelumnya" title="Gambar sebelumnya (Panah Kiri)">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
-            </button>
-            <div class="modal__gallery-stage" id="modal-gallery-stage" tabindex="0" role="region" aria-label="Pratinjau gambar projek (Klik untuk perbesar layar penuh)">
-              <img src="" alt="" class="modal__image" id="modal-image" width="800" height="450">
-              <span class="modal__gallery-badge" id="modal-gallery-badge">1 / 1</span>
-              <span class="modal__gallery-zoom-hint" aria-hidden="true">
-                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
-                Perbesar
-              </span>
-            </div>
-            <button type="button" class="modal__gallery-btn modal__gallery-btn--next" id="modal-gallery-next" aria-label="Gambar berikutnya" title="Gambar berikutnya (Panah Kanan)">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
-          </div>
-          <p class="modal__gallery-caption" id="modal-gallery-caption"></p>
-          <div class="modal__gallery-thumbs" id="modal-gallery-thumbs" role="tablist" aria-label="Daftar thumbnail gambar projek"></div>
-        </div>
-
-        <div class="modal__body">
-          <div class="modal__meta">
-            <span class="modal__category" id="modal-category"></span>
-            <span class="modal__period" id="modal-period"></span>
-          </div>
-          <h3 class="modal__title" id="modal-title"></h3>
-
-          <!-- Permasalahan -->
-          <div class="modal__section" id="modal-problem-sec">
-            <h4 class="modal__section-title">
-              <span class="modal__section-icon" aria-hidden="true">⚠️</span> Permasalahan
-            </h4>
-            <div class="modal__text" id="modal-problem"></div>
-          </div>
-
-          <!-- Solusi -->
-          <div class="modal__section" id="modal-solution-sec">
-            <h4 class="modal__section-title">
-              <span class="modal__section-icon" aria-hidden="true">💡</span> Solusi yang Diterapkan
-            </h4>
-            <div class="modal__text" id="modal-solution"></div>
-          </div>
-
-          <!-- Proses Pengerjaan -->
-          <div class="modal__section" id="modal-process-sec">
-            <h4 class="modal__section-title">
-              <span class="modal__section-icon" aria-hidden="true">⚙️</span> Proses Pengerjaan
-            </h4>
-            <div class="modal__text" id="modal-process"></div>
-          </div>
-
-          <!-- Tools & Teknologi -->
-          <div class="modal__section" id="modal-tools-sec">
-            <h4 class="modal__section-title">
-              <span class="modal__section-icon" aria-hidden="true">🛠️</span> Tools &amp; Teknologi
-            </h4>
-            <div class="modal__tools" id="modal-tools"></div>
-          </div>
-
-          <!-- Hasil & Metrik -->
-          <div class="modal__section" id="modal-results-sec">
-            <h4 class="modal__section-title">
-              <span class="modal__section-icon" aria-hidden="true">📊</span> Hasil &amp; Metrik
-            </h4>
-            <div class="modal__text" id="modal-results"></div>
-          </div>
-
-          <!-- CTA External Link -->
-          <div class="modal__actions">
-            <a href="#" target="_blank" rel="noopener" class="btn btn--primary modal__link" id="modal-link" style="display:none;">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              <span id="modal-link-text">Buka Tautan</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ============================================================
          SKILLS SECTION
          ============================================================ -->
     <section id="skills" class="section">
@@ -734,17 +642,6 @@
     </section>
 
     <!-- ============================================================
-         CERTIFICATE LIGHTBOX
-         ============================================================ -->
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Lihat Sertifikat Penuh">
-      <button class="lightbox__close lightbox-close" id="lightbox-close" data-lightbox-close aria-label="Tutup penampil sertifikat">
-        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-      <img src="" alt="" class="lightbox__image" id="lightbox-img" width="1200" height="900">
-      <p class="lightbox__caption" id="lightbox-caption"></p>
-    </div>
-
-    <!-- ============================================================
          INTERESTS & HOBBIES SECTION (DISTINCT 2-GROUP BENTO)
          ============================================================ -->
     <section id="interests" class="section">
@@ -878,6 +775,109 @@
       <p class="footer__text">&copy; 2026 Muhammad Ahsanur Rafi · Dirancang dengan prinsip Minimalist Tech Elegance.</p>
     </div>
   </footer>
+
+  <!-- ============================================================
+       PROJECT MODAL (PERMASALAHAN, SOLUSI, PROSES PENGERJAAN)
+       ============================================================ -->
+  <div class="modal-overlay" id="project-modal" role="dialog" aria-modal="true" aria-label="Detail Projek">
+    <div class="modal">
+      <!-- Header sticky dengan tombol close — selalu terlihat meski konten discroll -->
+      <div class="modal__header">
+        <button class="modal__close modal-close" id="modal-close" data-modal-close aria-label="Tutup jendela modal">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- Project Multi-Image Gallery Slider -->
+      <div class="modal__gallery" id="modal-gallery">
+        <div class="modal__gallery-main">
+          <button type="button" class="modal__gallery-btn modal__gallery-btn--prev" id="modal-gallery-prev" aria-label="Gambar sebelumnya" title="Gambar sebelumnya (Panah Kiri)">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="modal__gallery-stage" id="modal-gallery-stage" tabindex="0" role="region" aria-label="Pratinjau gambar projek (Klik untuk perbesar layar penuh)">
+            <img src="" alt="" class="modal__image" id="modal-image" width="800" height="450">
+            <span class="modal__gallery-badge" id="modal-gallery-badge">1 / 1</span>
+            <span class="modal__gallery-zoom-hint" aria-hidden="true">
+              <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              Perbesar
+            </span>
+          </div>
+          <button type="button" class="modal__gallery-btn modal__gallery-btn--next" id="modal-gallery-next" aria-label="Gambar berikutnya" title="Gambar berikutnya (Panah Kanan)">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+        <p class="modal__gallery-caption" id="modal-gallery-caption"></p>
+        <div class="modal__gallery-thumbs" id="modal-gallery-thumbs" role="tablist" aria-label="Daftar thumbnail gambar projek"></div>
+      </div>
+
+      <div class="modal__body">
+        <div class="modal__meta">
+          <span class="modal__category" id="modal-category"></span>
+          <span class="modal__period" id="modal-period"></span>
+        </div>
+        <h3 class="modal__title" id="modal-title"></h3>
+
+        <!-- Permasalahan -->
+        <div class="modal__section" id="modal-problem-sec">
+          <h4 class="modal__section-title">
+            <span class="modal__section-icon" aria-hidden="true">⚠️</span> Permasalahan
+          </h4>
+          <div class="modal__text" id="modal-problem"></div>
+        </div>
+
+        <!-- Solusi -->
+        <div class="modal__section" id="modal-solution-sec">
+          <h4 class="modal__section-title">
+            <span class="modal__section-icon" aria-hidden="true">💡</span> Solusi yang Diterapkan
+          </h4>
+          <div class="modal__text" id="modal-solution"></div>
+        </div>
+
+        <!-- Proses Pengerjaan -->
+        <div class="modal__section" id="modal-process-sec">
+          <h4 class="modal__section-title">
+            <span class="modal__section-icon" aria-hidden="true">⚙️</span> Proses Pengerjaan
+          </h4>
+          <div class="modal__text" id="modal-process"></div>
+        </div>
+
+        <!-- Tools & Teknologi -->
+        <div class="modal__section" id="modal-tools-sec">
+          <h4 class="modal__section-title">
+            <span class="modal__section-icon" aria-hidden="true">🛠️</span> Tools &amp; Teknologi
+          </h4>
+          <div class="modal__tools" id="modal-tools"></div>
+        </div>
+
+        <!-- Hasil & Metrik -->
+        <div class="modal__section" id="modal-results-sec">
+          <h4 class="modal__section-title">
+            <span class="modal__section-icon" aria-hidden="true">📊</span> Hasil &amp; Metrik
+          </h4>
+          <div class="modal__text" id="modal-results"></div>
+        </div>
+
+        <!-- CTA External Link -->
+        <div class="modal__actions">
+          <a href="#" target="_blank" rel="noopener" class="btn btn--primary modal__link" id="modal-link" style="display:none;">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            <span id="modal-link-text">Buka Tautan</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       CERTIFICATE LIGHTBOX
+       ============================================================ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Lihat Sertifikat Penuh">
+    <button class="lightbox__close lightbox-close" id="lightbox-close" data-lightbox-close aria-label="Tutup penampil sertifikat">
+      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <img src="" alt="" class="lightbox__image" id="lightbox-img" width="1200" height="900">
+    <p class="lightbox__caption" id="lightbox-caption"></p>
+  </div>
 
   <!-- ============================================================
        COMMAND PALETTE (CTRL/CMD+K) MODAL
