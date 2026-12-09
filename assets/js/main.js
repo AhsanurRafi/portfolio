@@ -396,15 +396,15 @@ document.addEventListener('DOMContentLoaded', () => {
       link: 'https://jihanilham.online/?to=Tamu',
       linkLabel: 'Buka Website Undangan',
       problem: [
-        'Proyek ini dibuat khusus sebagai hadiah untuk pernikahan kakak kandung sendiri — Jihan Ulya Ulinnuha — yang menikah pada 21 November 2026.',
-        'Undangan pernikahan fisik memiliki keterbatasan jangkauan — tidak dapat menjangkau tamu undangan yang berada di luar kota maupun mancanegara secara efisien.',
+        'Proyek ini dibuat khusus sebagai hadiah untuk pernikahan kakak kandung sendiri, Jihan Ulya Ulinnuha, yang menikah pada 21 November 2026.',
+        'Undangan pernikahan fisik memiliki keterbatasan jangkauan karena tidak dapat menjangkau tamu undangan yang berada di luar kota maupun mancanegara secara efisien.',
         'Konfirmasi kehadiran tamu (RSVP) secara konvensional memerlukan pengumpulan manual via pesan WhatsApp yang tidak terstruktur dan sulit direkap.',
         'Tidak ada cara interaktif untuk menampilkan informasi acara (lokasi, jadwal, ucapan selamat) yang dapat diakses kapan saja dari smartphone tamu.',
         'Keterbatasan halaman undangan fisik tidak bisa memuat video highlight, musik latar, peta navigasi langsung, maupun buku tamu digital.'
       ],
       solution: [
         'Membangun website undangan pernikahan digital yang sepenuhnya mobile-first untuk kakak kandung, dapat dibagikan via tautan WhatsApp dengan nama tamu yang dipersonalisasi otomatis melalui URL parameter (?to=NamaTamu).',
-        'Mengintegrasikan sistem RSVP real-time menggunakan Firebase Firestore — tamu cukup mengisi form konfirmasi kehadiran dan data langsung tersimpan di database cloud.',
+        'Mengintegrasikan sistem RSVP real-time menggunakan Firebase Firestore, sehingga tamu cukup mengisi form konfirmasi kehadiran dan data langsung tersimpan di database cloud.',
         'Menambahkan fitur generator tautan tamu (generator-tamu.html) yang memungkinkan pencetakan 100+ tautan personal sekaligus ke file Excel untuk kemudahan distribusi via WhatsApp.',
         'Menyematkan video highlight pernikahan autoplay, animasi kelopak bunga dan kupu-kupu CSS, hitungan mundur hari-H, dan integrasi musik latar dengan kontrol mute/unmute.'
       ],
@@ -416,7 +416,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { title: 'Optimasi Mobile & Performa', desc: 'Semua gambar dioptimalkan, video header menggunakan atribut playsinline & muted untuk autoplay di iOS Safari. Scroll reveal animation, dark/light mode toggle, dan progress bar disertakan untuk pengalaman membaca yang nyaman.' }
       ],
       tools: ['HTML5', 'CSS3 (Animasi Kelopak & Kupu-kupu)', 'Vanilla JavaScript', 'Firebase Firestore', 'Google Maps Embed', 'SheetJS (Excel Export)', 'Mobile-First Design'],
-      results: 'Website undangan berhasil digunakan untuk pernikahan kakak kandung — Jihan Ulya Ulinnuha & Ilham Aulia Majid — pada 21 November 2026. Ratusan tamu mengakses undangan via tautan personal WhatsApp. RSVP digital terkumpul real-time di Firestore. Website masih aktif dan dapat diakses di jihanilham.online.'
+      results: 'Website undangan berhasil digunakan untuk pernikahan kakak kandung, Jihan Ulya Ulinnuha & Ilham Aulia Majid, pada 21 November 2026. Ratusan tamu mengakses undangan via tautan personal WhatsApp. RSVP digital terkumpul real-time di Firestore. Website masih aktif dan dapat diakses di jihanilham.online.'
     }
   };
 
