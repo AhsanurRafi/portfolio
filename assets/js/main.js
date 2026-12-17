@@ -5,6 +5,22 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   /* ----------------------------------------------------------
+     0. INITIALIZE BILINGUAL I18N & /english URL ROUTING
+     ---------------------------------------------------------- */
+  const i18n = window.PORTFOLIO_I18N;
+  if (i18n && typeof i18n.initLanguageRouter === 'function') {
+    i18n.initLanguageRouter();
+  }
+
+  function getActiveLang() {
+    return i18n ? i18n.getLang() : (document.documentElement.lang === 'en' ? 'en' : 'id');
+  }
+
+  function getActiveUi() {
+    return i18n ? i18n.getUi(getActiveLang()) : null;
+  }
+
+  /* ----------------------------------------------------------
      UTILITIES & SHARED STATE
      ---------------------------------------------------------- */
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -144,281 +160,8 @@ document.addEventListener('DOMContentLoaded', () => {
      4. PROJECT FILTER & MODAL (ENHANCED)
      ---------------------------------------------------------- */
 
-  // --- Project Detailed Data ---
-  const projectsData = {
-    'skripsi': {
-      title: 'Potato Leaf Disease Classification Using Transfer Learning Based MobileNetV3Small Architecture',
-      category: 'Machine Learning · Skripsi S1',
-      period: 'Tugas Akhir Skripsi (2026)',
-      image: 'assets/img/projects/skripsi-p106-0.png',
-      gallery: [
-        {
-          src: 'assets/img/projects/skripsi-samples.jpg',
-          webp: 'assets/img/projects/skripsi-samples.webp',
-          alt: 'Sampel Dataset Citra Daun Kentang (Early Blight, Late Blight, Healthy)',
-          caption: 'Sampel Citra Daun Kentang: Early Blight (kiri), Late Blight (tengah), dan Healthy (kanan) dari total 7.573 citra.'
-        },
-        {
-          src: 'assets/img/projects/skripsi-flow.jpg',
-          webp: 'assets/img/projects/skripsi-flow.webp',
-          alt: 'Diagram Alur Penelitian Klasifikasi Deep Learning MobileNetV3-Small',
-          caption: 'Diagram Alur Metodologi Penelitian: Preprocessing, Partisi Stratified, Two-Phase Transfer Learning, & Evaluasi.'
-        },
-        {
-          src: 'assets/img/projects/skripsi-curves.jpg',
-          webp: 'assets/img/projects/skripsi-curves.webp',
-          alt: 'Kurva Evaluasi Training dan Validation Accuracy serta Loss',
-          caption: 'Grafik Konvergensi Akurasi dan Loss selama Fase Feature Extraction & Fine-Tuning 40 Layer Teratas.'
-        },
-        {
-          src: 'assets/img/projects/skripsi-cm-internal.jpg',
-          webp: 'assets/img/projects/skripsi-cm-internal.webp',
-          alt: 'Confusion Matrix Evaluasi Data Uji Internal (Akurasi 98.15%)',
-          caption: 'Confusion Matrix Pengujian Internal (757 Citra Uji): Akurasi 98.15%, Macro F1-Score 0.9815, Loss 0.0458.'
-        },
-        {
-          src: 'assets/img/projects/skripsi-cm-external.jpg',
-          webp: 'assets/img/projects/skripsi-cm-external.webp',
-          alt: 'Confusion Matrix Evaluasi Cross-Dataset Domain Shift (Akurasi 84.67%)',
-          caption: 'Confusion Matrix Uji Ketahanan Domain Shift (600 Citra Independen Lingkungan Nyata): Akurasi 84.67%.'
-        }
-      ],
-      link: 'https://repository.upnjatim.ac.id/id/eprint/57961',
-      linkLabel: 'Buka Repositori Skripsi (UPN Jatim)',
-      problem: [
-        'Penyakit Early Blight (Alternaria solani) dan Late Blight (Phytophthora infestans) pada daun kentang merupakan ancaman patogen serius yang sering memicu gagal panen massal.',
-        'Diagnosis visual konvensional di lapangan membutuhkan pakar agronomi, lambat, dan rentan bias subjektif.',
-        'Model CNN konvensional (seperti VGG atau ResNet) memiliki parameter masif puluhan juta dan ukuran berkas sangat besar, sehingga sulit dan lambat diterapkan pada perangkat mobile atau edge computing berdaya rendah.',
-        'Tantangan fenomena domain shift di mana model kehilangan akurasi ketika diuji pada citra lapangan nyata dengan pencahayaan dan latar belakang berbeda.'
-      ],
-      solution: [
-        'Merancang sistem klasifikasi berbasis deep learning menggunakan arsitektur mutakhir MobileNetV3-Small yang dioptimalkan secara terstruktur.',
-        'Menerapkan transfer learning dua fase: Feature Extraction dengan membekukan backbone, dilanjutkan Fine-Tuning 40 layer konvolusi teratas.',
-        'Mengimplementasikan optimasi hyperparameter otomatis dengan Bayesian Optimization via Keras Tuner (20 trials) untuk menemukan kombinasi parameter terbaik.',
-        'Menerapkan Dynamic Data Augmentation (Gaussian Blur, Gaussian Noise, variasi kecerahan adaptif) untuk meningkatkan ketahanan model terhadap noise citra lingkungan luar.',
-        'Mencapai bobot model ultra-ringan hanya 940.851 parameter (3,59 MB) dengan akurasi pengujian internal 98.15%.'
-      ],
-      process: [
-        { title: 'Kurasi & Preprocessing Dataset', desc: 'Menggabungkan 7.573 citra daun kentang seimbang dari dataset publik Kaggle (Early Blight: 2.529, Late Blight: 2.524, Healthy: 2.520). Normalisasi piksel ke skala [-1.0, 1.0] sesuai standardisasi resmi ImageNet MobileNetV3.' },
-        { title: 'Studi Ablasi Partisi & Pasangan Optimizer', desc: 'Menguji proporsi dataset (80:10:10, 70:15:15, 60:20:20) serta membandingkan performa kombinasi optimizer Adam vs SGD Nesterov untuk memastikan stabilitas konvergensi loss.' },
-        { title: 'Perancangan Custom Head', desc: 'Mengintegrasikan GlobalAveragePooling2D, Dropout (0.1), dan layer klasifikasi Dense(3, Softmax).' },
-        { title: 'Bayesian Hyperparameter Tuning', desc: 'Menjalankan 20 trial Bayesian Optimization untuk menemukan nilai optimal learning rate, batch size (16), dropout rate, dan jumlah layer yang di-unfreeze (40 layer).' },
-        { title: 'Pelatihan Two-Phase Transfer Learning', desc: 'Fase 1 melatih head baru dengan Adam (LR 0.005), Fase 2 unfreeze 40 layer teratas dengan SGD Nesterov (LR 1e-4, momentum 0.9) dan membekukan layer BatchNorm.' },
-        { title: 'Evaluasi & Domain Shift Testing', desc: 'Pengujian internal 757 citra menghasilkan akurasi 98.15% (Loss 0.0458, Macro F1 0.9815). Dilanjutkan cross-dataset testing pada 600 citra independen (akurasi 84.67%) untuk menganalisis efek pergeseran domain lingkungan nyata.' }
-      ],
-      tools: ['Python 3', 'TensorFlow 2.20', 'Keras 3.13', 'Scikit-Learn', 'OpenCV', 'NumPy', 'Matplotlib', 'Seaborn', 'Kaggle GPU (Tesla P100)'],
-      results: 'Akurasi internal 98.15% dengan Macro F1-Score 0.9815 dan test loss 0.0458. Model hanya berukuran 3,59 MB (940.851 parameter), menjadikannya sangat siap untuk diimplementasikan ke sistem embedded / mobile monitoring petani kentang.'
-    },
-    'magang': {
-      title: 'Pembaruan Desain UI/UX Website SILOBA di Dinas Kesehatan Provinsi Jawa Timur',
-      category: 'UI/UX Design · Magang Mandiri',
-      period: 'Juli – Agustus 2024 (1 Bulan)',
-      image: 'assets/img/projects/magang-p51-0.jpg',
-      gallery: [
-        {
-          src: 'assets/img/projects/magang-landing.jpg',
-          webp: 'assets/img/projects/magang-landing.webp',
-          alt: 'Desain High-Fidelity Landing Page Website SILOBA Dinkes Jatim',
-          caption: 'Purwarupa High-Fidelity Beranda SILOBA dengan Desain Modern, Hero Section & Akses Cepat Layanan Dinkes.'
-        },
-        {
-          src: 'assets/img/projects/magang-alokasi.jpg',
-          webp: 'assets/img/projects/magang-alokasi.webp',
-          alt: 'Halaman Alokasi Obat SILOBA dengan Fitur Filter Dinamis',
-          caption: 'Fitur Baru Filter Dinamis Alokasi Obat berdasarkan Tahun Anggaran dan Program Kesehatan untuk 38 Kab/Kota.'
-        },
-        {
-          src: 'assets/img/projects/magang-permintaan.jpg',
-          webp: 'assets/img/projects/magang-permintaan.webp',
-          alt: 'Formulir Permintaan Obat & Upload Surat Pengantar PDF',
-          caption: 'Digitalisasi Formulir Pengajuan Permintaan Obat ke Dinkes Provinsi beserta Unggah Surat Pengantar PDF.'
-        },
-        {
-          src: 'assets/img/projects/magang-pengambilan.jpg',
-          webp: 'assets/img/projects/magang-pengambilan.webp',
-          alt: 'Halaman Surat Bukti Pengambilan / Penjemputan Obat',
-          caption: 'Antarmuka Konfirmasi Surat Bukti Pengambilan Obat Fisik oleh Petugas Farmasi Kabupaten/Kota.'
-        },
-        {
-          src: 'assets/img/projects/magang-admin-input.jpg',
-          webp: 'assets/img/projects/magang-admin-input.webp',
-          alt: 'Dashboard Administrator SILOBA: Input & Rekapitulasi Alokasi Obat',
-          caption: 'Dashboard Pengelola SILOBA Dinkes Jatim: Modul Input Alokasi Manual dan Rekapitulasi Kuota Obat Tahunan.'
-        }
-      ],
-      link: 'https://www.figma.com/design/SQS2vtr7LMSkYQArgHfhKe/pkl-siloba?node-id=0-1&t=92Ai07pxTyOnAha1-1',
-      linkLabel: 'Buka Desain di Figma',
-      problem: [
-        'Website SILOBA (Sistem Informasi Alokasi Obat) versi lama milik Dinas Kesehatan Provinsi Jawa Timur memiliki navigasi yang tidak intuitif dan informasi yang tidak terstruktur.',
-        'Alur pengajuan dan konfirmasi permintaan obat antar instansi masih mengandalkan koordinasi via pesan WhatsApp manual, yang menyebabkan inefisiensi pencatatan dan lambatnya alur distribusi ke 38 Kabupaten/Kota.',
-        'Tidak tersedianya fitur filter penyaringan alokasi obat berdasarkan tahun anggaran maupun program kesehatan tertentu.',
-        'Antarmuka lama belum responsif, penempatan tombol rawan bug/kesalahan klik, dan dashboard admin belum menyediakan rekapitulasi data otomatis.'
-      ],
-      solution: [
-        'Meredesain menyeluruh pengalaman pengguna (UX) dan antarmuka visual (UI) website SILOBA dengan metodologi User-Centered Design (UCD) dan pendekatan Agile.',
-        'Membagi sistem ke dalam dua peran utama dengan antarmuka terdedikasi: Sisi Pengguna (Dinkes Kab/Kota) dan Sisi Administrator (Dinkes Provinsi).',
-        'Menginovasikan fitur baru filter data alokasi obat dinamis berdasarkan tahun anggaran dan program kesehatan.',
-        'Merancang alur digitalisasi permohonan obat dengan unggah Surat Pengantar resmi berformat PDF serta modul upload Excel otomatis untuk pembaruan kuota alokasi oleh admin.',
-        'Membangun purwarupa interaktif High-Fidelity (11 halaman lengkap) di Figma dengan Auto-Layout, sistem komponen varian, dan layout grid yang konsisten.'
-      ],
-      process: [
-        { title: 'Riset Pengguna & Analisis Kebutuhan', desc: 'Wawancara langsung dan observasi alur kerja pengelola farmasi Dinkes Kab/Kota dan administrator SILOBA Dinkes Provinsi Jawa Timur untuk memetakan pain points dan batasan teknis.' },
-        { title: 'Pemodelan Sistem & Diagram UML', desc: 'Menyusun Use Case Diagram untuk aktor Pengguna dan Admin serta Activity Diagram pemetaan alur permohonan dan pengambilan obat.' },
-        { title: 'Perancangan Wireframe (Lo-Fi)', desc: 'Membuat sketsa tata letak antarmuka awal untuk mengevaluasi susunan navigasi, hierarki formulir pengajuan, dan tabel riwayat alokasi obat.' },
-        { title: 'Desain High-Fidelity & Prototyping (Figma)', desc: 'Membangun purwarupa interaktif 11 halaman (Landing, Login, Alokasi Obat, Permintaan Obat, Riwayat Permintaan, Pengambilan Obat, Riwayat Pengambilan, serta halaman Admin: Upload Excel, Manajemen Alokasi, Verifikasi Permintaan, Verifikasi Penjemputan).' },
-        { title: 'Evaluasi Iteratif & Serah Terima Desain', desc: 'Melakukan sesi peninjauan berkala bersama pembimbing lapangan (administrator SILOBA) untuk menyempurnakan fitur dan memastikan prototipe selaras dengan rencana pengembangan sistem Dinkes Jatim.' }
-      ],
-      tools: ['Figma', 'Auto-Layout', 'Component Variants', 'Interactive Prototyping', 'Grid System', 'User-Centered Design (UCD)', 'Use Case & Activity Diagrams'],
-      results: 'Berhasil menyelesaikan purwarupa Hi-Fi interaktif 11 halaman website SILOBA dalam waktu 1 bulan. Desain mendapat apresiasi dari mentor administrator SILOBA dan masuk ke tahap revisi rencana implementasi digitalisasi logistik farmasi Pemprov Jawa Timur.'
-    },
-    'jurnal-sinta4': {
-      title: 'Potato Leaf Disease Classification Using MobileNetV3Small Transfer Learning with Dataset Split Ratio Comparison',
-      category: 'Riset & Publikasi · Jurnal Sinta 4',
-      period: 'Agustus 2026',
-      image: 'assets/img/projects/skripsi-p66-0.jpeg',
-      gallery: [
-        {
-          src: 'assets/img/projects/sinta4-dataset.jpg',
-          webp: 'assets/img/projects/sinta4-dataset.webp',
-          alt: 'Karakteristik & Distribusi Dataset 4.988 Citra Daun Kentang',
-          caption: 'Distribusi dan Karakteristik 4.988 Citra Daun Kentang (Early Blight: 1.828, Late Blight: 1.624, Healthy: 1.536).'
-        },
-        {
-          src: 'assets/img/projects/sinta4-flow.jpg',
-          webp: 'assets/img/projects/sinta4-flow.webp',
-          alt: 'Diagram Alur Eksperimen Rasio Split Dataset',
-          caption: 'Metodologi Komparasi 3 Skenario Partisi (60:20:20, 70:15:15, 80:10:10) dengan 3 Kali Repetisi Independen.'
-        },
-        {
-          src: 'assets/img/projects/sinta4-cm.jpg',
-          webp: 'assets/img/projects/sinta4-cm.webp',
-          alt: 'Confusion Matrix Partisi Optimal 70:15:15',
-          caption: 'Confusion Matrix Skenario Optimal Rasio 70:15:15 dengan Akurasi Puncak 96.80% (Presisi Late Blight 100%).'
-        },
-        {
-          src: 'assets/img/projects/sinta4-eval.jpg',
-          webp: 'assets/img/projects/sinta4-eval.webp',
-          alt: 'Tabel Evaluasi Komparasi Metrik dan Uji Stabilitas',
-          caption: 'Hasil Komparasi Statistik (Mean ± Std Dev) Akurasi, Precision, Recall, dan F1-Score Antar Skenario Partisi.'
-        }
-      ],
-      link: 'https://doi.org/10.32877/bt.v9i1.4138',
-      linkLabel: 'Buka Jurnal (DOI: 10.32877/bt.v9i1.4138)',
-      problem: [
-        'Proporsi partisi data pelatihan, validasi, dan pengujian sering kali ditentukan secara acak tanpa pembuktian empiris dampaknya terhadap performa arsitektur transfer learning.',
-        'Dibutuhkan pemahaman empiris mendalam mengenai rasio split data yang paling konsisten dan tahan terhadap variasi random seed pada model klasifikasi tanaman berbobot ringan.'
-      ],
-      solution: [
-        'Melakukan investigasi eksperimental terhadap 3 skenario partisi berstrata: 60:20:20, 70:15:15, dan 80:10:10 pada 4.988 citra daun kentang.',
-        'Masing-masing skenario diuji 3 kali repetisi independen dengan random seed berbeda untuk mendapatkan data statistik yang reliabel (mean dan standard deviation).',
-        'Menggunakan arsitektur MobileNetV3Small transfer learning dua fase untuk mengevaluasi generalisasi akurasi dan metrik F1-Score.'
-      ],
-      process: [
-        { title: 'Pengolahan Data Berstrata', desc: 'Mempersiapkan dataset 4.988 citra (Early Blight: 1.828, Late Blight: 1.624, Healthy: 1.536) dengan teknik stratified splitting.' },
-        { title: 'Eksperimen Repetisi 3-Run', desc: 'Melatih model MobileNetV3Small pada setiap partisi sebanyak 3 kali percobaan berulang secara independen.' },
-        { title: 'Analisis Statistik Performa', desc: 'Membandingkan metrik akurasi, presisi, recall, dan f1-score secara komparatif untuk setiap kelas penyakit.' }
-      ],
-      tools: ['Python', 'TensorFlow', 'Keras', 'MobileNetV3Small', 'Stratified Splitting', 'Statistical Evaluation'],
-      results: 'Partisi 70:15:15 terbukti menghasilkan akurasi rata-rata tertinggi yaitu 96.53 ± 0.35% dengan puncak akurasi single-run mencapai 96.80% dan nilai presisi 100% pada kelas Late Blight. Artikel diterbitkan pada Jurnal Bit-Tech Vol. 9 No. 1 (Agustus 2026).'
-    },
-    'artikel-santika': {
-      title: 'Klasifikasi Penyakit Daun Kentang Menggunakan Metode ResNet50',
-      category: 'Riset & Publikasi · SANTIKA 2024',
-      period: 'Tahun 2024 (Presenter / Pemakalah Ilmiah)',
-      image: 'assets/img/projects/skripsi-p56-0.jpeg',
-      gallery: [
-        {
-          src: 'assets/img/projects/santika-flow.jpg',
-          webp: 'assets/img/projects/santika-flow.webp',
-          alt: 'Diagram Alur Penelitian ResNet-50 dengan Dual Pooling',
-          caption: 'Alur Riset Klasifikasi ResNet-50: Oversampling Citra Sehat, Custom Head Dual Pooling (GAP + GMP), & Fine-Tuning.'
-        },
-        {
-          src: 'assets/img/projects/santika-curves.jpg',
-          webp: 'assets/img/projects/santika-curves.webp',
-          alt: 'Kurva Akurasi dan Loss Pelatihan ResNet-50 di Google Colab T4',
-          caption: 'Kurva Akurasi Pelatihan Feature Extraction (40 Epoch) dan Fine-Tuning (30 Epoch) Menggunakan Akselerasi GPU T4.'
-        },
-        {
-          src: 'assets/img/projects/santika-cm.jpg',
-          webp: 'assets/img/projects/santika-cm.webp',
-          alt: 'Confusion Matrix Evaluasi ResNet-50 pada 405 Citra Uji',
-          caption: 'Confusion Matrix Uji ResNet-50 (Akurasi 82.72%, Early Blight F1-Score 0.8822) Dipresentasikan di Forum SANTIKA 2024.'
-        }
-      ],
-      link: null,
-      linkLabel: null,
-      problem: [
-        'Tantangan ketidakseimbangan jumlah data (class imbalance) antara citra daun sehat dan citra daun berpenyakit pada dataset publik PLD.',
-        'Kebutuhan eksplorasi performa arsitektur residual network (ResNet50) dalam mengekstrak fitur patologi daun kentang sebelum melangkah ke arsitektur mobile yang lebih ringan.'
-      ],
-      solution: [
-        'Menerapkan teknik oversampling pada kelas minoritas (Healthy) untuk menyeimbangkan representasi kelas data latih.',
-        'Merancang custom classification head dengan mekanisme Dual Pooling (menggabungkan Global Average Pooling dan Global Max Pooling) untuk menangkap fitur latar global sekaligus fitur lesi penyakit spesifik.',
-        'Menerapkan transfer learning dua fase dengan regularisasi Dropout dan Label Smoothing.'
-      ],
-      process: [
-        { title: 'Oversampling Citra Daun Sehat', desc: 'Menambah 487 sampel citra daun sehat yang diaugmentasi sehingga jumlah kelas seimbang di angka 1.303 sampel.' },
-        { title: 'Perancangan Head Dual Pooling', desc: 'Menggabungkan GAP dan GMP yang disambungkan ke dense layer 512 dan 256 sebelum layer output softmax.' },
-        { title: 'Pelatihan GPU Google Colab', desc: 'Pelatihan fase Feature Extraction 40 epoch dan Fine-Tuning 30 epoch menggunakan akselerasi GPU NVIDIA T4.' },
-        { title: 'Presentasi Forum Seminar Nasional', desc: 'Mempresentasikan hasil temuan dan naskah ilmiah sebagai Presenter / Pemakalah pada Seminar Nasional Informatika Bela Negara (SANTIKA) Volume 4.' }
-      ],
-      tools: ['Python', 'TensorFlow', 'Keras', 'ResNet50', 'Dual Pooling (GAP+GMP)', 'Google Colab GPU T4'],
-      results: 'Mencapai akurasi pengujian 82.72% pada 405 citra uji dengan performa tertinggi pada kelas Early Blight (F1-Score 0.8822). Penulis bertindak langsung sebagai Presenter / Pemakalah Artikel Ilmiah pada seminar nasional SANTIKA 2024.'
-    },
-    'undangan-online': {
-      title: 'Undangan Pernikahan Online — Jihan & Ilham',
-      category: 'Web Development · Undangan Digital',
-      period: 'November 2026',
-      image: 'assets/img/projects/undangan-ss-cover.jpg',
-      gallery: [
-        {
-          src: 'assets/img/projects/undangan-ss-cover.jpg',
-          alt: 'Cover Undangan Pernikahan Jihan & Ilham — Halaman Pembuka',
-          caption: 'Halaman cover undangan dengan ilustrasi mempelai bergaya Jawa elegan, tipografi gold, dan tombol "Buka Undangan". Nama tamu dipersonalisasi otomatis dari URL (?to=NamaTamu).'
-        },
-        {
-          src: 'assets/img/projects/undangan-ss-couple.jpg',
-          alt: 'Section Foto Pasangan, Kutipan Al-Quran & Hitung Mundur Hari-H',
-          caption: 'Section "Menuju Hari Istimewa" menampilkan foto pasangan ilustrasi dalam bingkai emas, kutipan ayat Al-Qur\'an QS. Ar-Rum: 21, dan hitung mundur hari menuju pernikahan.'
-        },
-        {
-          src: 'assets/img/projects/undangan-ss-location.jpg',
-          alt: 'Jadwal Akad & Resepsi dengan Tombol Navigasi Google Maps dan Waze',
-          caption: 'Detail jadwal Akad Nikah (06.30–08.00 WIB) dan Resepsi (11.00–13.00 WIB) di Gedung Sasana Praja Ponorogo, lengkap tombol navigasi langsung via Google Maps & Waze.'
-        },
-        {
-          src: 'assets/img/projects/undangan-ss-rsvp.jpg',
-          alt: 'Form RSVP Konfirmasi Kehadiran Tamu berbasis Firebase Firestore',
-          caption: 'Form RSVP digital real-time berbasis Firebase Firestore. Tamu mengisi nama, jumlah anggota, dan status kehadiran. Tersedia opsi pengiriman pengingat H-1 via WhatsApp.'
-        }
-      ],
-      link: 'https://jihanilham.online/?to=Tamu',
-      linkLabel: 'Buka Website Undangan',
-      problem: [
-        'Proyek ini dibuat khusus sebagai hadiah untuk pernikahan kakak kandung sendiri, Jihan Ulya Ulinnuha, yang menikah pada 21 November 2026.',
-        'Undangan pernikahan fisik memiliki keterbatasan jangkauan karena tidak dapat menjangkau tamu undangan yang berada di luar kota maupun mancanegara secara efisien.',
-        'Konfirmasi kehadiran tamu (RSVP) secara konvensional memerlukan pengumpulan manual via pesan WhatsApp yang tidak terstruktur dan sulit direkap.',
-        'Tidak ada cara interaktif untuk menampilkan informasi acara (lokasi, jadwal, ucapan selamat) yang dapat diakses kapan saja dari smartphone tamu.',
-        'Keterbatasan halaman undangan fisik tidak bisa memuat video highlight, musik latar, peta navigasi langsung, maupun buku tamu digital.'
-      ],
-      solution: [
-        'Membangun website undangan pernikahan digital yang sepenuhnya mobile-first untuk kakak kandung, dapat dibagikan via tautan WhatsApp dengan nama tamu yang dipersonalisasi otomatis melalui URL parameter (?to=NamaTamu).',
-        'Mengintegrasikan sistem RSVP real-time menggunakan Firebase Firestore, sehingga tamu cukup mengisi form konfirmasi kehadiran dan data langsung tersimpan di database cloud.',
-        'Menambahkan fitur generator tautan tamu (generator-tamu.html) yang memungkinkan pencetakan 100+ tautan personal sekaligus ke file Excel untuk kemudahan distribusi via WhatsApp.',
-        'Menyematkan video highlight pernikahan autoplay, animasi kelopak bunga dan kupu-kupu CSS, hitungan mundur hari-H, dan integrasi musik latar dengan kontrol mute/unmute.'
-      ],
-      process: [
-        { title: 'Desain Konsep & Tema', desc: 'Merancang tema pernikahan elegan dengan palet warna gold (#dfbe6f) dan krem, tipografi estetik serif + modern, dan ornamen bunga interaktif berbasis CSS animation untuk nuansa romantis tanpa framework berat.' },
-        { title: 'Pembuatan Cover & Halaman Utama', desc: 'Membangun halaman cover fullscreen dengan foto pasangan, efek vignette kamera, animasi kupu-kupu SVG yang terbang otomatis, dan tombol "Buka Undangan" dengan efek ripple.' },
-        { title: 'Integrasi Firebase Firestore (RSVP)', desc: 'Menghubungkan form konfirmasi kehadiran tamu ke Firebase Firestore. Data nama tamu, status kehadiran (Hadir / Tidak Hadir / Belum Pasti), dan jumlah anggota keluarga tersimpan secara real-time.' },
-        { title: 'Generator Tautan Tamu (Excel Export)', desc: 'Membangun tool generator-tamu.html yang membaca daftar nama dari input, menghasilkan URL personal (?to=NamaTamu) untuk setiap tamu, dan mengekspor daftar ke file Excel (.xlsx) untuk mempermudah blast WhatsApp massal.' },
-        { title: 'Optimasi Mobile & Performa', desc: 'Semua gambar dioptimalkan, video header menggunakan atribut playsinline & muted untuk autoplay di iOS Safari. Scroll reveal animation, dark/light mode toggle, dan progress bar disertakan untuk pengalaman membaca yang nyaman.' }
-      ],
-      tools: ['HTML5', 'CSS3 (Animasi Kelopak & Kupu-kupu)', 'Vanilla JavaScript', 'Firebase Firestore', 'Google Maps Embed', 'SheetJS (Excel Export)', 'Mobile-First Design'],
-      results: 'Website undangan berhasil digunakan untuk pernikahan kakak kandung, Jihan Ulya Ulinnuha & Ilham Aulia Majid, pada 21 November 2026. Ratusan tamu mengakses undangan via tautan personal WhatsApp. RSVP digital terkumpul real-time di Firestore. Website masih aktif dan dapat diakses di jihanilham.online.'
-    }
-  };
+  // --- Project Detailed Data (loaded from i18n.js single source of truth) ---
+  const projectsData = i18n ? i18n.getProjectsData('id') : {};
 
   // --- Filter ---
   (() => {
@@ -485,9 +228,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalGalleryCaption = document.getElementById('modal-gallery-caption');
     const modalGalleryThumbs = document.getElementById('modal-gallery-thumbs');
 
+    let currentProjectId = null;
     let currentGallery = [];
     let currentGalleryIndex = 0;
     let previouslyFocusedElement = null;
+
+    function getActiveProjectsData() {
+      return i18n ? i18n.getProjectsData(getActiveLang()) : projectsData;
+    }
 
     function renderGalleryImage(index, animate = false) {
       if (!currentGallery.length) return;
@@ -532,11 +280,14 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    function openModal(projectId) {
-      const data = projectsData[projectId];
-      if (!data) return;
+    function populateModal(projectId, galleryIndex = 0) {
+      const dataMap = getActiveProjectsData();
+      const data = dataMap[projectId];
+      if (!data) return false;
 
-      previouslyFocusedElement = document.activeElement;
+      currentProjectId = projectId;
+      const ui = getActiveUi();
+      const thumbPrefix = ui ? ui.thumbAriaPrefix : 'Lihat gambar';
 
       // Populate Project Info
       if (modalTitle) modalTitle.textContent = data.title;
@@ -547,7 +298,7 @@ document.addEventListener('DOMContentLoaded', () => {
       currentGallery = (data.gallery && data.gallery.length)
         ? data.gallery
         : [{ src: data.image, alt: data.title, caption: '' }];
-      currentGalleryIndex = 0;
+      currentGalleryIndex = Math.min(galleryIndex, currentGallery.length - 1);
 
       if (modalGalleryThumbs) {
         modalGalleryThumbs.innerHTML = '';
@@ -555,10 +306,10 @@ document.addEventListener('DOMContentLoaded', () => {
           currentGallery.forEach((item, idx) => {
             const btn = document.createElement('button');
             btn.type = 'button';
-            btn.className = 'modal__gallery-thumb' + (idx === 0 ? ' active' : '');
+            btn.className = 'modal__gallery-thumb' + (idx === currentGalleryIndex ? ' active' : '');
             btn.setAttribute('role', 'tab');
-            btn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
-            btn.setAttribute('aria-label', `Lihat gambar ${idx + 1}: ${item.alt || item.caption || ''}`);
+            btn.setAttribute('aria-selected', idx === currentGalleryIndex ? 'true' : 'false');
+            btn.setAttribute('aria-label', `${thumbPrefix} ${idx + 1}: ${item.alt || item.caption || ''}`);
             btn.innerHTML = `<img src="${item.webp || item.src}" alt="${item.alt || ''}" width="68" height="44" loading="lazy">`;
             btn.addEventListener('click', (e) => {
               e.stopPropagation();
@@ -578,7 +329,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
-      renderGalleryImage(0, false);
+      renderGalleryImage(currentGalleryIndex, false);
 
       // Problem Section
       if (modalProblemSec && modalProblem) {
@@ -610,8 +361,8 @@ document.addEventListener('DOMContentLoaded', () => {
           modalProcessSec.style.display = '';
           modalProcess.innerHTML = Array.isArray(data.process)
             ? '<ol class="modal__step-list">' +
-              data.process.map((step) => `<li><strong>${step.title}:</strong> ${step.desc}</li>`).join('') +
-              '</ol>'
+            data.process.map((step) => `<li><strong>${step.title}:</strong> ${step.desc}</li>`).join('') +
+            '</ol>'
             : `<p>${data.process}</p>`;
         } else {
           modalProcessSec.style.display = 'none';
@@ -637,16 +388,26 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       // Link button
+      const langDict = i18n ? i18n.translations[getActiveLang()] : null;
       if (modalLink) {
         if (data.link) {
           modalLink.href = data.link;
           modalLink.style.display = '';
-          if (modalLinkText) modalLinkText.textContent = data.linkLabel || 'Buka Tautan';
+          if (modalLinkText) {
+            modalLinkText.textContent = data.linkLabel || (langDict && langDict['modal.defaultLink']) || 'Buka Tautan';
+          }
         } else {
           modalLink.href = '#';
           modalLink.style.display = 'none';
         }
       }
+
+      return true;
+    }
+
+    function openModal(projectId) {
+      previouslyFocusedElement = document.activeElement;
+      if (!populateModal(projectId, 0)) return;
 
       modal.classList.add('active');
       document.body.classList.add('modal-open');
@@ -656,6 +417,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function closeModal() {
+      currentProjectId = null;
       modal.classList.remove('active');
       document.body.classList.remove('modal-open');
       document.body.style.overflow = '';
@@ -664,6 +426,12 @@ document.addEventListener('DOMContentLoaded', () => {
         previouslyFocusedElement = null;
       }
     }
+
+    window.addEventListener('portfolio:langchange', () => {
+      if (modal.classList.contains('active') && currentProjectId) {
+        populateModal(currentProjectId, currentGalleryIndex);
+      }
+    });
 
     // Prev / Next button listeners
     if (modalGalleryPrev) {
@@ -886,7 +654,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.documentElement.setAttribute('data-theme', 'dark');
     try {
       localStorage.removeItem('theme');
-    } catch {}
+    } catch { }
   })();
 
   /* ----------------------------------------------------------
@@ -1027,16 +795,20 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!hamburger || !navMenu) return;
 
     function openMenu() {
+      const langDict = i18n ? i18n.translations[getActiveLang()] : null;
       hamburger.classList.add('active');
       hamburger.setAttribute('aria-expanded', 'true');
+      hamburger.setAttribute('aria-label', (langDict && langDict['nav.hamburgerCloseAria']) || 'Tutup menu navigasi');
       navMenu.classList.add('active');
       if (navBackdrop) navBackdrop.classList.add('active');
       document.body.classList.add('menu-open');
     }
 
     function closeMenu() {
+      const langDict = i18n ? i18n.translations[getActiveLang()] : null;
       hamburger.classList.remove('active');
       hamburger.setAttribute('aria-expanded', 'false');
+      hamburger.setAttribute('aria-label', (langDict && langDict['nav.hamburgerOpenAria']) || 'Buka menu navigasi');
       navMenu.classList.remove('active');
       if (navBackdrop) navBackdrop.classList.remove('active');
       document.body.classList.remove('menu-open');
@@ -1056,7 +828,7 @@ document.addEventListener('DOMContentLoaded', () => {
       navBackdrop.addEventListener('click', closeMenu);
     }
 
-    navMenu.querySelectorAll('.nav-link, .btn--mobile-cv').forEach((link) => {
+    navMenu.querySelectorAll('.nav-link, .btn--mobile-cv, [data-lang-btn]').forEach((link) => {
       link.addEventListener('click', closeMenu);
     });
 
@@ -1129,98 +901,27 @@ document.addEventListener('DOMContentLoaded', () => {
     let selectedIndex = 0;
     let filteredItems = [];
 
-    const searchableItems = [
-      {
-        title: 'Tentang Saya (About)',
-        sub: 'Profil & Rekapitulasi Akademik IPK 3.82',
-        category: 'Navigasi',
-        action: () => scrollToSection('#about')
-      },
-      {
-        title: 'Projek Skripsi: Klasifikasi Penyakit Kentang',
-        sub: 'MobileNetV3-Small (98.67% Akurasi)',
-        category: 'Projek',
-        action: () => openProjectModal('skripsi')
-      },
-      {
-        title: 'Projek Magang: Redesain SILOBA Dinkes Jatim',
-        sub: 'Figma UI/UX & Evaluasi Desain Bersama Dinkes Jatim',
-        category: 'Projek',
-        action: () => openProjectModal('magang')
-      },
-      {
-        title: 'Publikasi Jurnal Sinta 4',
-        sub: 'Jurnal RESTI / Sinta 4 - UPN Veteran Jatim',
-        category: 'Publikasi',
-        action: () => scrollToSection('#projects')
-      },
-      {
-        title: 'Artikel SANTIKA ResNet-50',
-        sub: 'Seminar Nasional SANTIKA UPN Veteran Jatim',
-        category: 'Publikasi',
-        action: () => scrollToSection('#projects')
-      },
-      {
-        title: 'Skills: Machine Learning & Deep Learning',
-        sub: 'TensorFlow, Keras, CNN, Scikit-Learn',
-        category: 'Skills',
-        action: () => scrollToSection('#skills')
-      },
-      {
-        title: 'Skills: UI/UX & Product Design',
-        sub: 'Figma, Prototyping, Wireframing, Usability Testing',
-        category: 'Skills',
-        action: () => scrollToSection('#skills')
-      },
-      {
-        title: 'Skills: Web Development & Cloud',
-        sub: 'HTML5, CSS3, JavaScript, Node.js, Hapi, GCP',
-        category: 'Skills',
-        action: () => scrollToSection('#skills')
-      },
-      {
-        title: 'Soft Skills & Other Tools',
-        sub: 'Komunikatif, Berpikir Kritis, Analitis, Canva, DaVinci Resolve, MS Office',
-        category: 'Skills',
-        action: () => scrollToSection('#skills')
-      },
-      {
-        title: 'Riwayat Pendidikan & Pengalaman',
-        sub: 'UPN Veteran Jatim, Bangkit Academy, Dinkes Jatim',
-        category: 'Timeline',
-        action: () => scrollToSection('#timeline')
-      },
-      {
-        title: 'Sertifikat & Lisensi',
-        sub: 'BNSP Junior Web, Bangkit Cloud, BISA AI Excel, Dicoding',
-        category: 'Sertifikat',
-        action: () => scrollToSection('#certificates')
-      },
-      {
-        title: 'Sertifikat Basic Excel — BISA AI Academy',
-        sub: 'Pelatihan Asinkronus Microsoft Excel (No: 2026/294/76203)',
-        category: 'Sertifikat',
-        action: () => scrollToSection('#certificates')
-      },
-      {
-        title: 'Minat & Hobi',
-        sub: 'Komputer Vision, Riset UI/UX, Badminton, Catur',
-        category: 'Minat',
-        action: () => scrollToSection('#interests')
-      },
-      {
-        title: 'Hubungi Saya (Kontak)',
-        sub: 'Email & LinkedIn Muhammad Ahsanur Rafi',
-        category: 'Kontak',
-        action: () => scrollToSection('#contact')
-      },
-      {
-        title: 'Download Curriculum Vitae (CV)',
-        sub: 'CV_Muhammad_Ahsanur_Rafi.pdf (68 KB)',
-        category: 'Aksi',
-        action: () => downloadCV()
-      }
-    ];
+    function getSearchableItems() {
+      const ui = getActiveUi();
+      const defs = ui && ui.searchableItems ? ui.searchableItems : [];
+      return defs.map((item) => ({
+        title: item.title,
+        sub: item.sub,
+        category: item.category,
+        action: () => {
+          if (item.type === 'modal') {
+            openProjectModal(item.target);
+          } else if (item.type === 'download') {
+            downloadCV();
+          } else if (item.type === 'lang') {
+            closePalette();
+            if (i18n) i18n.setLanguage(item.target, { updateUrl: true, historyMode: 'push' });
+          } else {
+            scrollToSection(item.target);
+          }
+        }
+      }));
+    }
 
     function scrollToSection(selector) {
       const el = document.querySelector(selector);
@@ -1246,7 +947,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (cvLink) {
         cvLink.click();
       } else {
-        window.open('assets/cv/CV_Muhammad_Ahsanur_Rafi.pdf', '_blank');
+        const langDict = i18n ? i18n.translations[getActiveLang()] : null;
+        const cvHref = (langDict && langDict['nav.cvHref']) || 'assets/cv/CV_Muhammad_Ahsanur_Rafi.pdf';
+        window.open(cvHref, '_blank');
       }
     }
 
@@ -1273,9 +976,10 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderList() {
       list.innerHTML = '';
       if (filteredItems.length === 0) {
+        const ui = getActiveUi();
         const empty = document.createElement('div');
         empty.className = 'cmd-palette__empty';
-        empty.textContent = 'Tidak ada hasil untuk pencarian tersebut.';
+        empty.textContent = (ui && ui.cmdEmpty) || 'Tidak ada hasil untuk pencarian tersebut.';
         list.appendChild(empty);
         return;
       }
@@ -1344,10 +1048,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function filterItems(query) {
       const q = query.toLowerCase().trim();
+      const items = getSearchableItems();
       if (!q) {
-        filteredItems = [...searchableItems];
+        filteredItems = items;
       } else {
-        filteredItems = searchableItems.filter((item) =>
+        filteredItems = items.filter((item) =>
           item.title.toLowerCase().includes(q) ||
           item.sub.toLowerCase().includes(q) ||
           item.category.toLowerCase().includes(q)
@@ -1356,6 +1061,12 @@ document.addEventListener('DOMContentLoaded', () => {
       selectedIndex = 0;
       renderList();
     }
+
+    window.addEventListener('portfolio:langchange', () => {
+      if (palette.classList.contains('active')) {
+        filterItems(input.value);
+      }
+    });
 
     input.addEventListener('input', (e) => {
       filterItems(e.target.value);
